@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz San Valentin para pequeña bibiii uwu </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  
+  <link href='https://fonts.googleapis.com/css?family=Kaushan+Script' rel='stylesheet' type='text/css'>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Indie+Flower" rel="stylesheet">
+  <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.1/animate.min.css'>
+  <link rel='stylesheet' href='https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css'>
+  
+  <style>
+    * {
+        cursor: pointer, auto !important;
+        -webkit-tap-highlight-color: transparent !important;
+        box-sizing: border-box;
+    }
+    html, body {
+      height: 100%; width: 100%;
+      background: linear-gradient(135deg, #fff0f3 0%, #ffcbd1 100%);
+      margin: 0; padding: 0; overflow: hidden;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .main-center-container {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%; /* Adaptable */
+        max-width: 300px; 
+        text-align: center;
+        z-index: 10;
+    }
+
+    .cadeado-wrapper {
+        width: 100%; 
+        height: auto; 
+        aspect-ratio: 1 / 1; 
+        max-height: 250px;
+        position: relative; cursor: pointer; margin: 0 auto 20px auto; 
+    }
+    .cadeado { position: relative; width: 100%; height: 100%; }
+    
+    .coracao {
+        position: relative; width: 35%; padding-bottom: 35%; 
+        top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-135deg);
+        background-color: #ff4351; box-shadow: 0 0 20px rgba(255, 67, 81, 0.6);
+    }
+    .coracao:before, .coracao:after {
+        content: ""; display: block; position: absolute;
+        width: 100%; padding-bottom: 100%; border-radius: 50%; background-color: inherit; z-index: 1;
+    }
+    .coracao:before { top: 50%; }
+    .coracao:after { left: 50%; }
+    
+    .plus {
+        width: 15%; padding-bottom: 15%; background-color: #333; border-radius: 50%;
+        content: ""; display: block; position: absolute; top: 28%; left: 43%; pointer-events: none; 
+    }
+    .plus:before {
+        content: ""; display: block; position: absolute; width: 45%; padding-bottom: 130%;
+        background-color: #333; top: 10%; left: 29%;
+    }
+    .plus:after {
+        content: ""; display: block; position: absolute; width: 160%; padding-bottom: 140%;
+        border-top-left-radius: 50%; border-top-right-radius: 50%; border: .8ch solid #333; top: -200%; left: -30%; z-index: -1;
+    }
+
+    .instruction-text {
+        color: #ff4351; font-weight: bold; text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+        width: 100%; font-family: "Indie Flower"; 
+        font-size: clamp(1.5rem, 5vw, 3rem); /* Texto adaptable */
+        line-height: 1.2;
+    }
+
+    .modal-overlay, .letter-overlay {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(255, 240, 243, 0.95); 
+      z-index: 100; align-items: center; justify-content: center;
+      padding: 10px; overflow: hidden;
+    }
+
+    .love-safe {
+      background: #ffffff; width: 95%; max-width: 340px; 
+      padding: 20px; border-radius: 30px;
+      box-shadow: 0 15px 40px rgba(255, 67, 81, 0.15);
+      border: 2px solid #ffeff2; text-align: center; margin: auto;
+    }
+    .safe-header span { color: #ff4351; font-family: 'Kaushan Script', cursive; font-size: 24px; display: block; margin-bottom: 15px; }
+    .safe-screen { background: #fff5f6; border-radius: 15px; height: 50px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; border: 2px solid #ffcbd1; }
+    #screen-text { color: #ff4351; font-size: 20px; font-weight: bold; letter-spacing: 1px; }
+    .safe-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .key-btn { 
+        background: #fff; border: 1px solid #ffe6ea; border-radius: 50%; 
+        width: 100%; aspect-ratio: 1/1; max-width: 60px; /* Botones redondos y responsivos */
+        font-size: 18px; color: #ff8fa3; font-weight: bold; transition: all 0.2s; 
+        display: flex; align-items: center; justify-content: center; margin: auto;
+    }
+    .key-btn:active { background: #ff4351; color: white; transform: scale(0.9); }
+    .btn-enter { background: #ff4351; color: white; border: none; font-size: 22px; box-shadow: 0 5px 15px rgba(255, 67, 81, 0.3); }
+
+    .letter-content { 
+        position: relative;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        width: 100%; height: 100%; z-index: 10;
+    }
+    
+    .letter-content img { 
+        max-width: 100%; 
+        max-height: 55vh; 
+        width: auto; height: auto;
+        border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        object-fit: contain; 
+        margin-bottom: 15px;
+    }
+
+    .music-player-wrapper {
+        margin-bottom: 10px;
+        background: white; padding: 5px 15px; border-radius: 50px;
+        display: flex; align-items: center; gap: 10px;
+        box-shadow: 0 5px 15px rgba(255, 67, 81, 0.1);
+        border: 1px solid #ffeff2;
+        max-width: 95%;
+    }
+    #play-pause-btn { background: #ff4351; color: white; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 14px; display: flex; align-items: center; justify-content: center; padding-left: 2px; flex-shrink: 0;}
+    .song-info span { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .action-buttons {
+        display: flex; flex-direction: column; gap: 10px; align-items: center; width: 100%;
+    }
+    #download-pdf { 
+        background: #ff4351; color: white; border: none; 
+        padding: 12px 20px; border-radius: 25px; 
+        font-weight: bold; font-size: clamp(12px, 4vw, 16px); 
+        cursor: pointer; box-shadow: 0 4px 15px rgba(255, 67, 81, 0.3); text-decoration: none; display: inline-block;
+        max-width: 90%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    #close-letter-btn {
+        background: transparent; border: 2px solid #ffb7c5; color: #ff8fa3;
+        padding: 8px 20px; border-radius: 20px; font-weight: bold; font-size: 14px;
+    }
+
+    #hearts-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+    .floating-heart { position: absolute; transform: rotate(-45deg); animation: floatUp linear forwards; }
+    .floating-heart::before, .floating-heart::after { content: ""; position: absolute; width: 100%; height: 100%; background-color: inherit; border-radius: 50%; }
+    .floating-heart::before { top: -50%; left: 0; }
+    .floating-heart::after { right: -50%; top: 0; }
+    @keyframes floatUp { 0% { transform: translateY(110vh) rotate(-45deg) scale(0.5); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(-10vh) rotate(-45deg) scale(1.2); opacity: 0; } }
+
+    .floating-phrase {
+        position: absolute; bottom: -50px; padding: 8px 15px; border-radius: 20px;
+        font-family: 'Quicksand', sans-serif; font-weight: bold; color: white; font-size: 14px;
+        pointer-events: none; z-index: 1; animation: floatUpPhrase linear forwards;
+        opacity: 0.8; box-shadow: 0 2px 10px rgba(0,0,0,0.1); white-space: nowrap;
+    }
+    @keyframes floatUpPhrase {
+        0% { transform: translateY(0) scale(0.8); opacity: 0; }
+        10% { opacity: 0.9; }
+        100% { transform: translateY(-110vh) scale(1); opacity: 0; }
+    }
+
+    @media (max-height: 600px) {
+        .cadeado-wrapper { max-height: 180px; }
+        .letter-content img { max-height: 45vh; }
+        .instruction-text { font-size: 1.8rem; }
+        .love-safe { padding: 10px; }
+        .safe-screen { height: 40px; margin-bottom: 10px; }
+        .key-btn { max-width: 45px; font-size: 14px; }
+    }
+  </style>
+</head>
+
+<body>
+  <audio id="love-song" src="cancion.mp3" preload="auto"></audio>
+  <div id="hearts-container"></div>
+
+  <div class="main-center-container">
+      <div class="cadeado-wrapper" id="heart-lock">
+        <div class="cadeado animated infinite pulse">
+            <div class="coracao"></div>
+            <div class="plus"></div>
+        </div>
+      </div>
+      <p class="instruction-text animated pulse infinite">Haz clic para abrir mi corazoncito uwu</p>
+  </div>
+
+  <div id="safe-modal" class="modal-overlay">
+    <div class="love-safe">
+          <div class="safe-header">
+            <span>♥ Fecha Especial bibi uwu ♥</span>
+          </div>
+          <div class="safe-screen">
+            <span id="screen-text">DD / MM / AAAA</span>
+          </div>
+          <div class="safe-keypad">
+            <button class="key-btn" onclick="pressKey('1')">1</button>
+            <button class="key-btn" onclick="pressKey('2')">2</button>
+            <button class="key-btn" onclick="pressKey('3')">3</button>
+            <button class="key-btn" onclick="pressKey('4')">4</button>
+            <button class="key-btn" onclick="pressKey('5')">5</button>
+            <button class="key-btn" onclick="pressKey('6')">6</button>
+            <button class="key-btn" onclick="pressKey('7')">7</button>
+            <button class="key-btn" onclick="pressKey('8')">8</button>
+            <button class="key-btn" onclick="pressKey('9')">9</button>
+            <button class="key-btn btn-clear" onclick="pressKey('C')">C</button>
+            <button class="key-btn" onclick="pressKey('0')">0</button>
+            <button class="key-btn btn-enter" onclick="checkPassword()">❤</button>
+          </div>
+    </div>
+  </div>
+
+  <div id="letter-container" class="letter-overlay">
+    <div class="letter-content">
+        <div class="music-player-wrapper">
+            <button id="play-pause-btn">▶</button>
+            <div class="song-info">
+                <span style="color: #ff4351; font-weight: bold;">Para mi chichi hermosa UWU 🎵</span>
+            </div>
+        </div>
+        
+        <img src="carta.jpg" alt="Carta de Amor" id="letter-img">
+        
+        <div class="action-buttons">
+            <button id="download-pdf">Guardar Cartita uwu (PDF) 📥</button>
+            
+            <button id="close-letter-btn">Cerrar</button>
+        </div>
+    </div>
+  </div>
+
+  <script src='https://code.jquery.com/jquery-2.2.4.min.js'></script>
+  <script>
+    var currentCode = "";
+    var correctCode = "21022025"; 
+    var audio = document.getElementById("love-song");
+    var playBtn = document.getElementById("play-pause-btn");
+
+    var letterImages = ["carta.jpg", "mamasita uwu.png", "Pequeña bibi.jpg","owo.jpg","videoframe_2783.png"]; 
+    var currentImageIndex = 0;
+    var slideshowInterval; 
+    var romanticPhrases = ["Ti amu muto uwu", "Eres mi vida entera uwu", "Eres mi razón de vivir uwu", "Eres mi diosa perfecta y maravillosa uwu", "Es mi angelito picioso uwu", "Amo todo de ti uwu", "Eres mi todo uwu", "Me encantas mi chichi hermosa uwu", "Amo todo de ti uwu", "Eres la mujer perfecta para mi uwu"];
+    var phraseInterval;
+
+    $(document).ready(function() {
+      createHearts();
+
+      $('#heart-lock').click(function() {
+        $('#safe-modal').css('display', 'flex').hide().fadeIn();
+        $('.main-center-container').fadeOut();
+      });
+
+      $('#download-pdf').click(function() {
+          var link = document.createElement('a');
+          
+          link.href = 'SanValentinDeMamiuwu.pdf'; 
+          
+          link.download = 'Carta_para_mi_chichi_uwu.pdf'; 
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+      });
+
+      $('#close-letter-btn').click(function(){
+         $('#letter-container').fadeOut(function() {
+            $(this).css('display', 'none');
+            $('.main-center-container').fadeIn();
+         });
+         stopMusic();
+         stopSlideshow();
+         stopFloatingPhrases(); 
+         resetSafe();
+      });
+
+      $('#play-pause-btn').click(function() {
+          if (audio.paused) {
+              audio.play();
+              playBtn.textContent = "❚❚";
+          } else {
+              audio.pause();
+              playBtn.textContent = "▶";
+          }
+      });
+    });
+
+    function startSlideshow() {
+        currentImageIndex = 0;
+        $('#letter-img').attr('src', letterImages[currentImageIndex]);
+
+        slideshowInterval = setInterval(function() {
+            currentImageIndex = (currentImageIndex + 1) % letterImages.length;
+            $('#letter-img').fadeOut(400, function() {
+                $(this).attr('src', letterImages[currentImageIndex]).fadeIn(400);
+            });
+        }, 3000); 
+    }
+
+    function stopSlideshow() {
+        clearInterval(slideshowInterval);
+    }
+
+    function startFloatingPhrases() {
+        phraseInterval = setInterval(function() {
+            var phrase = $('<div class="floating-phrase"></div>');
+            var text = romanticPhrases[Math.floor(Math.random() * romanticPhrases.length)];
+            phrase.text(text);
+
+            var left = Math.random() * 90; 
+            var duration = Math.random() * 5 + 8; 
+            var isPink = Math.random() > 0.5; 
+            var color = isPink ? '#ffb7c5' : '#a2d2ff'; 
+
+            phrase.css({
+                'left': left + '%',
+                'background-color': color,
+                'animation-duration': duration + 's'
+            });
+
+            $('#letter-container').append(phrase);
+
+            setTimeout(function() {
+                phrase.remove();
+            }, duration * 1000);
+
+        }, 800); 
+    }
+
+    function stopFloatingPhrases() {
+        clearInterval(phraseInterval);
+        $('.floating-phrase').remove(); 
+    }
+
+    function pressKey(key) {
+      var screen = $('#screen-text');
+      if (key === 'C') {
+        currentCode = "";
+        screen.text("DD / MM / AAAA");
+        return;
+      }
+      if (screen.text() === "DD / MM / AAAA" || screen.text() === "Ño ve fokiu 😾") {
+        currentCode = "";
+      }
+      
+      if (currentCode.length < 8) {
+        currentCode += key;
+        var formatted = currentCode;
+        if (currentCode.length >= 2) {
+             formatted = currentCode.substring(0,2) + " / " + currentCode.substring(2);
+        }
+        if (currentCode.length >= 4) {
+             formatted = currentCode.substring(0,2) + " / " + currentCode.substring(2,4) + " / " + currentCode.substring(4);
+        }
+        screen.text(formatted);
+      }
+    }
+
+    function checkPassword() {
+      var screen = $('#screen-text');
+      if (currentCode === correctCode) {
+        screen.text("Ti amu muto uwu ❤");
+        screen.css("color", "#ff4351");
+        setTimeout(function() {
+          $('#safe-modal').fadeOut(function() {
+             $('#letter-container').css('display', 'flex').hide().fadeIn();
+             playMusic();
+             startSlideshow(); 
+             startFloatingPhrases(); 
+          });
+        }, 1000);
+      } else {
+        screen.text("Ño ve fokiu 😾");
+        currentCode = "";
+        $('.love-safe').addClass('animated shake');
+        setTimeout(function(){
+           $('.love-safe').removeClass('animated shake');
+           $('#screen-text').text("DD / MM / AAAA");
+        }, 1200);
+      }
+    }
+
+    function resetSafe() {
+      currentCode = "";
+      $('#screen-text').text("DD / MM / AAAA").css("color", "#ff4351");
+    }
+
+    function playMusic() {
+        audio.play().then(() => {
+            playBtn.textContent = "❚❚";
+        }).catch(error => console.log("User interaction required"));
+    }
+
+    function stopMusic() {
+        audio.pause();
+        audio.currentTime = 0;
+        playBtn.textContent = "▶";
+    }
+
+    function createHearts() {
+        setInterval(function() {
+            var heart = $('<div class="floating-heart"></div>');
+            var size = Math.random() * 15 + 10; 
+            var leftPosition = Math.random() * 100;
+            var duration = Math.random() * 4 + 4; 
+            var colorVar = Math.random() > 0.5 ? '#ff4351' : '#ff9a9e'; 
+
+            heart.css({
+                'width': size + 'px', 'height': size + 'px',
+                'left': leftPosition + '%',
+                'animation-duration': duration + 's',
+                'background-color': colorVar,
+                'opacity': Math.random() * 0.5 + 0.3
+            });
+
+            $('#hearts-container').append(heart);
+            setTimeout(() => heart.remove(), duration * 1000);
+        }, 400); 
+    }
+  </script>
+</body>
+</html>
